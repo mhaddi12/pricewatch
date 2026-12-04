@@ -138,7 +138,7 @@ for (const button of document.querySelectorAll('.sample-trigger')) {
   button.addEventListener('click', () => {
     void runComparison(async () => {
       const lists = await Promise.all(['previous', 'current'].map(async (period) => {
-        const response = await fetch('/samples/pricewatch-' + period + '.csv');
+        const response = await fetch('/pricewatch/samples/pricewatch-' + period + '.csv');
         if (!response.ok) throw new Error('Sample files could not load. Try again or choose your own CSV files.');
         return parsePriceList(await response.text());
       }));
