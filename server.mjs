@@ -13,7 +13,11 @@ const assets = {
   '/style.css': 'text/css;charset=utf-8',
   '/app.mjs': 'text/javascript;charset=utf-8',
   '/compare.mjs': 'text/javascript;charset=utf-8',
-  '/social.png': 'image/png',
+  '/social.jpg': 'image/jpeg',
+  '/assets/cafe.webp': 'image/webp',
+  '/assets/icons.svg': 'image/svg+xml',
+  '/assets/favicon.svg': 'image/svg+xml',
+  '/assets/newsreader.woff2': 'font/woff2',
   '/samples/pricewatch-previous.csv': 'text/csv;charset=utf-8',
   '/samples/pricewatch-current.csv': 'text/csv;charset=utf-8',
 };
@@ -25,8 +29,8 @@ for (const [path, filename] of Object.entries(pages)) {
     ? [
       '<link rel="canonical" href="' + location + '">',
       '<meta property="og:url" content="' + location + '">',
-      '<meta property="og:image" content="' + publicOrigin + '/social.png">',
-      '<meta property="og:image:alt" content="PriceWatch supplier price comparison">',
+      '<meta property="og:image" content="' + publicOrigin + '/social.jpg">',
+      '<meta property="og:image:alt" content="PriceWatch supplier price comparison beside a café photograph">',
       '<meta name="twitter:card" content="summary_large_image">',
     ].join('\n')
     : '';
