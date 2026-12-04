@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #142233;
+  --color-copy: #47566b;
+  --color-line: #d5dde8;
+  --color-paper: #f5f7fb;
+  --color-night: #142442;
+  --color-brand: #254fbb;
+  --color-brand-deep: #1c3c94;
+  --color-apricot: #ffc38d;
+  --color-rise: #9a312c;
+  --color-fall: #21674a;
+  --font-headline: Newsreader, Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { @apply bg-white font-sans text-ink antialiased; }
+:focus-visible { @apply outline-2 outline-offset-4 outline-brand; }
+a { @apply font-semibold text-brand underline-offset-4; }
+a:hover { @apply underline; }
+.shell { @apply mx-auto w-full max-w-[78rem] px-5 sm:px-9 lg:px-12; }
+.site-header { @apply border-b border-line bg-white; }
+.site-nav, .footer-inner { @apply flex min-h-17 items-center justify-between gap-3; }
+.site-nav nav { @apply hidden sm:block; }
+.site-nav nav a, .site-footer a:not(.brand) { @apply text-sm text-copy; }
+.brand { @apply inline-flex items-center gap-2 text-xl font-bold tracking-tight text-ink no-underline; }
+.brand:hover, .btn:hover { @apply no-underline; }
+.brand-mark { @apply grid size-8 place-items-center rounded-md bg-night text-white; }
+.ui-icon { @apply inline-block size-5 shrink-0; }
+
+.btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2.5 text-sm leading-tight font-semibold no-underline transition-colors disabled:cursor-default disabled:opacity-50; }
+.btn-sm { @apply min-h-9 px-3 py-1.5; }
+.btn-primary { @apply border-brand bg-brand text-white hover:border-brand-deep hover:bg-brand-deep; }
+.btn-outline-primary { @apply border-line bg-white text-brand hover:border-brand hover:bg-paper; }
+.btn-light { @apply bg-apricot text-night hover:bg-orange-200; }
+.site-nav .btn { @apply min-h-10 px-3 sm:px-4; }
+
+.hero { @apply bg-night text-white; }
+.hero-grid { @apply grid items-center gap-9 py-12 md:gap-12 md:py-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-16 lg:py-19; }
+.hero-copy { @apply max-w-2xl; }
+.audience { @apply mb-5 text-sm font-bold tracking-[0.095em] text-apricot uppercase; }
+.hero h1, .guide h1 { @apply font-headline text-[clamp(3rem,6vw,5.35rem)] leading-[0.98] font-medium tracking-[-0.035em] text-pretty; }
+.hero-description { @apply mt-5 mb-6 max-w-md text-lg leading-relaxed text-slate-200; }
+.privacy { @apply mt-4 flex items-center gap-2 text-sm text-slate-200; }
+.privacy .ui-icon { @apply size-4 text-apricot; }
+.hero-photo { @apply relative isolate overflow-hidden rounded-lg bg-slate-800; }
+.hero-photo img { @apply block aspect-[1.38] w-full object-cover object-center lg:aspect-[1.18]; }
+.sample-note { @apply absolute right-3.5 bottom-3.5 grid w-fit max-w-[calc(100%-1.75rem)] gap-0.5 rounded-md bg-white px-4 py-3 text-sm text-copy shadow-md sm:right-5 sm:bottom-5 sm:px-5 sm:py-4; }
+.sample-note span:first-child { @apply font-semibold text-ink; }
+.sample-note strong { @apply my-0.5 text-[1.7rem] leading-tight font-bold tracking-tight text-rise tabular-nums; }
+
+.workspace { @apply py-11 md:py-14; }
+.section-head { @apply mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-2; }
+.section-head h2, .sample-section h2, .guide h2 { @apply font-headline text-[clamp(2rem,4vw,3.1rem)] leading-tight font-medium tracking-[-0.028em]; }
+.section-head p, .sample-inner p { @apply mt-1 text-copy; }
+.section-head a { @apply mb-0.5 text-sm; }
+.comparison-form, .report-panel { @apply rounded-lg border border-line bg-white p-4 sm:p-6; }
+.file-grid { @apply grid gap-3 md:grid-cols-2 md:gap-4; }
+.file-field { @apply rounded-md border border-line bg-paper p-3 sm:p-4; }
+.form-label { @apply mb-2 flex items-center gap-2 text-sm font-semibold text-ink; }
+.form-label .ui-icon { @apply text-brand; }
+.form-select, .form-control { @apply block min-h-11 max-w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink; }
+.form-select { @apply appearance-auto pr-2; }
+.form-control::file-selector-button { @apply mr-3 cursor-pointer rounded-sm border-0 bg-[#e8eefb] px-2.5 py-1 text-sm font-semibold text-brand hover:bg-blue-100; }
+.file-field input { @apply w-full overflow-hidden; }
+.form-text { @apply mt-3 text-sm text-copy; }
+.form-actions { @apply mt-4 flex flex-wrap items-end justify-between gap-3; }
+.button-row { @apply flex flex-wrap gap-2; }
+.currency { @apply flex min-h-11 items-center gap-2; }
+.currency .form-label { @apply mb-0; }
+.alert { @apply rounded-md border px-3 py-2 text-sm; }
+.alert-danger { @apply border-rose-200 bg-rose-50 text-rise; }
+
+.report-panel { @apply mt-5; }
+.report-head h2 { @apply text-3xl; }
+.metrics { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3; }
+.metrics > div { @apply min-w-0 rounded-md border border-line bg-paper px-3 py-2.5; }
+.metrics > div:last-child { @apply col-span-2 sm:col-span-1; }
+.metrics dt { @apply text-sm font-medium text-copy; }
+.metrics dd { @apply mt-0.5 text-2xl font-bold break-words tabular-nums; }
+.report-coverage { @apply my-3 text-sm text-copy; }
+.report-filters { @apply mb-3 flex flex-wrap gap-3; }
+.report-filters label { @apply flex min-w-0 items-center gap-2 text-sm font-semibold; }
+.report-filters input { @apply min-w-0 max-w-[12rem]; }
+.table-responsive { @apply w-full overflow-x-auto rounded-md border border-line; }
+.table { @apply w-full text-left text-sm tabular-nums; }
+.table :is(th, td) { @apply border-b border-line px-3 py-2.5 align-middle; }
+.table thead { @apply bg-paper whitespace-nowrap; }
+.table tbody tr:last-child :is(th, td) { @apply border-b-0; }
+.table tbody th { @apply min-w-40 max-w-92 font-semibold break-words; }
+.table td { @apply whitespace-nowrap; }
+.table small { @apply block text-copy; }
+.table [data-direction="1"] { @apply text-rise; }
+.table [data-direction="-1"] { @apply text-fall; }
+.pagination-controls { @apply mt-3 flex flex-wrap items-center gap-2; }
+.pagination-controls span { @apply mr-auto text-sm text-copy; }
+
+.sample-section { @apply border-y border-line bg-paper; }
+.sample-inner { @apply flex flex-wrap items-center justify-between gap-4 py-8 md:py-10; }
+.sample-inner h2 { @apply text-3xl; }
+.sample-inner p { @apply max-w-lg; }
+.guide { @apply max-w-4xl py-11 md:py-14; }
+.guide .audience { @apply text-brand; }
+.guide .guide-intro { @apply mt-4 mb-7 max-w-2xl text-lg text-copy; }
+.guide h2 { @apply mt-6 text-3xl; }
+.guide h2 + p, .guide p + p { @apply mt-2; }
+.guide .table-responsive { @apply my-4; }
+.guide .table td { @apply whitespace-normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

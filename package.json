@@ -1,13 +1,25 @@
 {
   "name": "pricewatch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": "26.0.0"
   },
   "scripts": {
-    "start": "node server.mjs",
-    "dev": "node --watch server.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "PRICEWATCH_PAGES=1 next build && node scripts/prepare-pages.mjs",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.5"
   }
 }
