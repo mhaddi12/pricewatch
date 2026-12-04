@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
 
 const publicDirectory = new URL('./public/', import.meta.url);
 const originValue = process.env.PUBLIC_ORIGIN || (process.env.RAILWAY_PUBLIC_DOMAIN && 'https://' + process.env.RAILWAY_PUBLIC_DOMAIN);
@@ -65,4 +66,7 @@ const server = createServer((request, response) => {
     'Content-Security-Policy': "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
   }).end(request.method === 'HEAD' ? undefined : entry.body);
 });
-server.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
+const { values } = parseArgs({
+  options: { host: { type: 'string' }, port: { type: 'string' }, strictPort: { type: 'boolean' } },
+});
+server.listen(Number(values.port ?? process.env.PORT ?? 3000), values.host ?? '0.0.0.0');
