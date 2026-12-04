@@ -1,15 +1,20 @@
 import './globals.css';
 import { asset } from '../lib/paths.mjs';
-import { Icon } from './ui-icon.jsx';
 
 export const metadata = {
   title: { default: 'Supplier Price List Comparison Tool for Cafés | PriceWatch', template: '%s | PriceWatch' },
   description: 'Compare supplier CSV price lists by SKU. See price increases, decreases and weekly cost changes for your café or restaurant.',
-  icons: { icon: asset('/assets/favicon.svg') },
+  icons: {
+    icon: { url: asset('/assets/pricewatch-mark.svg'), type: 'image/svg+xml' },
+    apple: { url: asset('/assets/pricewatch-touch.png'), sizes: '180x180' },
+  },
 };
 
 function Brand() {
-  return <a className="brand" href={asset('/')}><span className="brand-mark"><Icon name="chart-no-axes-combined" prefix={asset('')} /></span>PriceWatch</a>;
+  return <a className="brand" href={asset('/')}>
+    <img className="brand-mark" src={asset('/assets/pricewatch-mark.svg')} width="36" height="36" alt="" />
+    <span>PriceWatch</span>
+  </a>;
 }
 
 export default function RootLayout({ children }) {

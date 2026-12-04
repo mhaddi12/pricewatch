@@ -20,5 +20,5 @@ Required columns are `sku`, `name` and `price`. Use the optional `weekly_quantit
 ## Visual credits
 
 - Café photography by [Palina Kharlanovich on Unsplash](https://unsplash.com/photos/barista-preparing-coffee-behind-a-counter-in-a-cafe-eN9vH3SSrIA), used under the [Unsplash License](https://unsplash.com/license).
-- Interface and favicon icons by [Lucide](https://lucide.dev/). See [the bundled license](public/assets/lucide-LICENSE.txt).
+- Interface icons by [Lucide](https://lucide.dev/). The PriceWatch mark adapts Lucide’s [Tag icon](https://lucide.dev/icons/tag) and adds a price trend. See [the bundled license](public/assets/lucide-LICENSE.txt).
 - [Newsreader](https://fonts.google.com/specimen/Newsreader) from Google Fonts. See [the bundled SIL Open Font License](public/assets/newsreader-OFL.txt).

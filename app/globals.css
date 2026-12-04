@@ -24,9 +24,9 @@ a:hover { @apply underline; }
 .site-nav, .footer-inner { @apply flex min-h-17 items-center justify-between gap-3; }
 .site-nav nav { @apply hidden sm:block; }
 .site-nav nav a, .site-footer a:not(.brand) { @apply text-sm text-copy; }
-.brand { @apply inline-flex items-center gap-2 text-xl font-bold tracking-tight text-ink no-underline; }
+.brand { @apply inline-flex items-center gap-2.5 text-xl font-extrabold tracking-[-0.045em] text-ink no-underline; }
 .brand:hover, .btn:hover { @apply no-underline; }
-.brand-mark { @apply grid size-8 place-items-center rounded-md bg-night text-white; }
+.brand-mark { @apply block size-9 shrink-0; }
 .ui-icon { @apply inline-block size-5 shrink-0; }
 
 .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2.5 text-sm leading-tight font-semibold no-underline transition-colors disabled:cursor-default disabled:opacity-50; }
