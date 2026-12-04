@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Price List Comparison Tool for Cafés | PriceWatch</title>
+<meta name="description" content="Compare two supplier CSV price lists by SKU. Find increases, decreases and estimated weekly cost changes for your café or restaurant.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PriceWatch">
+<meta property="og:title" content="PriceWatch — Catch supplier price increases">
+<meta property="og:description" content="Compare supplier price lists in your browser and see which changes will cost your café the most.">
+<!-- canonical-metadata -->
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="/"><span class="brand-icon" aria-hidden="true">∿</span>PriceWatch</a>
+<nav aria-label="Main"><a href="#compare">Compare prices</a><a href="/supplier-price-list-guide/">CSV guide</a></nav>
+<a class="button small nav-action" href="#compare">Open comparison</a>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="intro"><p class="eyebrow">SUPPLIER PRICE COMPARISON</p>
+<h1>Catch price increases before they <em>eat into margin.</em></h1>
+<p class="lead">Compare two supplier price lists and see which changes will cost your café or restaurant the most.</p>
+<div class="actions"><a class="button primary" href="#compare">Compare two CSVs</a><button type="button" class="button secondary sample-trigger">Try sample data</button></div>
+<p class="micro">Free comparison · Files stay in your browser</p></div>
+<div class="preview" aria-label="Example supplier comparison">
+<div class="preview-header"><span>Supplier price review</span><span class="badge">Sample data</span></div>
+<div class="preview-metric"><p>ESTIMATED WEEKLY CHANGE</p><strong>+£13.80</strong><span>Across 4 items with price changes</span></div>
+<div class="preview-row"><span><strong>Barista oat milk</strong><small>40 per week</small></span><b class="up">+£10.00</b></div>
+<div class="preview-row"><span><strong>House espresso beans</strong><small>6 per week</small></span><b class="up">+£7.20</b></div>
+<div class="preview-row"><span><strong>12 oz takeaway cups</strong><small>2 per week</small></span><b class="down">−£4.00</b></div>
+</div></section>
+
+<section id="compare" class="workspace"><div class="wrap">
+<div class="section-heading"><div><p class="eyebrow">THE COMPARISON TOOL</p><h2>Compare supplier price lists</h2></div><a href="/supplier-price-list-guide/">See the CSV guide</a></div>
+<form id="comparison" class="card" novalidate>
+<div class="file-grid">
+<div class="file"><label for="previous">Previous price list</label><input type="file" id="previous" accept=".csv,text/csv" aria-describedby="file-help"></div>
+<div class="file"><label for="current">Current price list</label><input type="file" id="current" accept=".csv,text/csv" aria-describedby="file-help"></div>
+</div>
+<p class="muted file-help" id="file-help">UTF-8 CSV, up to 5 MB and 20,000 products per file. Use the same currency and pack sizes in both files.</p>
+<div class="form-actions"><label class="currency" for="currency">Currency <select id="currency"><option>GBP</option><option>EUR</option><option>USD</option><option>CAD</option><option>AUD</option><option>PKR</option></select></label><button class="button primary" type="submit">Compare files</button><button class="button secondary sample-trigger" type="button">Try sample data</button></div>
+<p id="status" class="form-status" role="status"></p>
+</form>
+<section id="results" class="card results" hidden aria-labelledby="results-title">
+<div class="section-heading"><div><h2 id="results-title" tabindex="-1">Price change report</h2><p class="muted" id="result-source"></p></div><button class="button secondary" type="button" id="download">Download report</button></div>
+<div class="metrics" id="metrics"></div>
+<p class="muted coverage" id="coverage"></p>
+<div class="filters"><label>Show <select id="filter"><option value="All">All products</option><option>Increased</option><option>Decreased</option><option>Unchanged</option><option>Added</option><option>Removed</option></select></label><label>Search <input type="search" id="search" placeholder="Product or SKU"></label></div>
+<div class="table-scroll" tabindex="0" aria-label="Price change report table"><table><thead><tr><th scope="col">Product</th><th scope="col">Previous</th><th scope="col">Current</th><th scope="col">Change</th><th scope="col">Weekly impact</th><th scope="col">Status</th></tr></thead><tbody id="report-body"></tbody></table></div>
+<div class="pagination"><p id="row-count" role="status"></p><button class="button small secondary" id="back" type="button">Previous</button><button class="button small secondary" id="forward" type="button">Next</button></div>
+</section>
+</div></section>
+
+<section class="wrap support"><div><p class="eyebrow">SAMPLE FILES</p><h2>Try a café’s weekly order</h2><p>These sample lists include an increase, a decrease, a new item, and a discontinued item. Use both files to see how the comparison works.</p><div class="actions"><a class="button secondary" href="/samples/pricewatch-previous.csv" download>Previous CSV</a><a class="button secondary" href="/samples/pricewatch-current.csv" download>Current CSV</a></div></div>
+<div><p class="eyebrow">HOW IT WORKS</p><h2>Compare by supplier SKU</h2><p>PriceWatch matches product codes, calculates changes, and estimates weekly impact when the CSV includes buying quantities.</p><a href="/supplier-price-list-guide/">Read the supplier CSV guide</a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><a class="brand" href="/">PriceWatch</a><a href="/supplier-price-list-guide/">Supplier price list guide</a></div></footer>
+</body>
+</html>
