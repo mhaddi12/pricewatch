@@ -1,16 +1,28 @@
-import { asset } from '../lib/paths.mjs';
+import { asset, siteUrl } from '../lib/paths.mjs';
 import { Icon } from './ui-icon.jsx';
 import { pageMetadata } from '../lib/metadata.mjs';
 import Comparison from './comparison.jsx';
 
 export const metadata = pageMetadata(
-  '/', 'Supplier Price List Comparison Tool for Cafés',
-  'Compare supplier CSV price lists by SKU. See increases, decreases, and the weekly cost change for your café or restaurant.',
+  '/', { absolute: 'Compare Supplier Price Lists by CSV | PriceWatch' },
+  'Compare two supplier price lists by SKU using CSV files. Find price increases, new and removed items, and the weekly cost impact for your café or restaurant.',
 );
 
 export default function Home() {
   const prefix = asset('');
+  const appSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PriceWatch',
+    url: siteUrl('/'),
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript',
+    description: 'Compare supplier CSV price lists by SKU and estimate weekly costs.',
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'GBP' },
+  };
   return <main>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema).replace(/</g, '\\u003c') }} />
     <section className="hero">
       <div className="shell hero-grid">
         <div className="hero-copy">
@@ -31,14 +43,14 @@ export default function Home() {
     </section>
     <section className="shell workspace" id="compare" aria-labelledby="comparison-title">
       <div className="section-head">
-        <div><h2 id="comparison-title">Compare two price lists</h2><p>Use the same supplier, currency, and pack sizes in both files.</p></div>
+        <div><h2 id="comparison-title">Compare supplier price lists by CSV</h2><p>Use the same supplier, currency, and pack sizes in both files.</p></div>
         <a href={asset('/supplier-price-list-guide/')}>View CSV format</a>
       </div>
       <Comparison prefix={prefix} />
     </section>
     <section className="sample-section">
       <div className="shell sample-inner">
-        <div><h2>Download the sample files</h2><p>See how price increases, decreases, and new or discontinued items appear in the report.</p></div>
+        <div><h2>Download the sample files</h2><p>See how price increases, decreases, and new or discontinued items appear in the report.</p><p><a href={asset('/cafe-supplier-price-tracking/')}>How to track café supplier price increases</a></p></div>
         <div className="button-row">
           <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-previous.csv')} download><Icon name="download" prefix={prefix} /> Previous CSV</a>
           <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-current.csv')} download><Icon name="download" prefix={prefix} /> Current CSV</a>

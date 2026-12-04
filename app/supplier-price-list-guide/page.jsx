@@ -28,6 +28,7 @@ export default function Guide() {
     <h2>Estimate the weekly impact</h2>
     <p>Multiply the price change by the number of packs you buy each week. If oat milk goes from £2.10 to £2.35 and you buy 40 packs, that’s an extra £10 per week.</p>
     <p>PriceWatch uses the quantity from the newer list when available. Added and removed products appear separately.</p>
+    <p className="mt-3"><a href={asset('/cafe-supplier-price-tracking/')}>See a worked example of café supplier price increases</a></p>
     <div className="button-row mt-4">
       <a className="btn btn-primary" href={asset('/#compare')}>Compare your files</a>
       <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-previous.csv')} download>Previous CSV</a>

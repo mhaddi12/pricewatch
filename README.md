@@ -11,6 +11,8 @@ Use Node.js 26.0.0, then run `npm ci` and `npm run dev`. Open `http://localhost:
 - Run `npm run build` and `npm start` for a Node.js host. Set `PUBLIC_ORIGIN` to the public HTTPS origin to enable canonical URLs, the sitemap and the social image.
 - Run `npm run build:pages` to generate the static GitHub Pages app in `out/`, configured for `https://mhaddi12.github.io/pricewatch/`. Publish the contents of `out/` to the root of the `gh-pages` branch.
 
+For a configured GitHub Pages custom domain, set `PRICEWATCH_PAGES_ORIGIN=https://your-subdomain.example` when running `npm run build:pages`. This produces root-relative assets, canonical URLs, a sitemap, and the Pages `CNAME` file for that domain. Coordinate publishing the root-path build with the custom-domain cutover. Build without this variable to publish to the GitHub project URL.
+
 ## CSV format
 
 Required columns are `sku`, `name` and `price`. Use the optional `weekly_quantity` column to estimate weekly cost impact. Keep the currency and pack sizes consistent across both files.
