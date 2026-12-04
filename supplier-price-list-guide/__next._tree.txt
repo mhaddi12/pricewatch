@@ -1,5 +1,6 @@
-:HL["/pricewatch/_next/static/chunks/2w-hya0de8gzu.css","style"]
+:HL["/pricewatch/_next/static/chunks/20ooudxoy5y4r.css","style"]
 :HL["/pricewatch/assets/type.css","style"]
+:HL["/pricewatch/assets/pricewatch-mark.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"supplier-price-list-guide","h":96,"c":"$Q2"}]]
-0:{"b":"x6CLVCmgDSeShFHcD94Qh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"9R9p4TAXGJ6F4ewIc7qu3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
