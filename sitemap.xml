@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mhaddi12.github.io/pricewatch/</loc></url><url><loc>https://mhaddi12.github.io/pricewatch/supplier-price-list-guide/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://mhaddi12.github.io/pricewatch/</loc>
+</url>
+<url>
+<loc>https://mhaddi12.github.io/pricewatch/supplier-price-list-guide/</loc>
+</url>
+</urlset>

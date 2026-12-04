@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://mhaddi12.github.io/pricewatch/sitemap.xml
