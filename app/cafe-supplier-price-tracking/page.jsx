@@ -3,14 +3,14 @@ import { pageMetadata } from '../../lib/metadata.mjs';
 
 export const metadata = pageMetadata(
   '/cafe-supplier-price-tracking/',
-  'How to Track Café Supplier Price Increases',
-  'Compare café supplier prices and calculate weekly impact with a worked example, pack-size checks, and a free CSV template.',
+  'Calculate the Weekly Cost of Café Supplier Price Increases',
+  'Work out how supplier price increases affect your café’s weekly order. Use a worked example for coffee beans and oat milk, then compare your own CSV price lists.',
 );
 
 export default function CafeGuide() {
   return <main className="shell guide">
     <p className="audience">Café buying guide</p>
-    <h1>How to track café supplier price increases</h1>
+    <h1>How to calculate the weekly cost of café supplier price increases</h1>
     <p className="guide-intro">A large percentage increase on a low-volume item may cost less than a small increase on an ingredient you order every week. Compare changes using the packs you actually buy.</p>
 
     <h2>Compare the same pack first</h2>
@@ -19,6 +19,7 @@ export default function CafeGuide() {
 
     <h2>Calculate the weekly impact</h2>
     <p>Multiply each pack-price change by your usual weekly order quantity. Use the same quantity for the old and new prices so you can isolate the effect of price changes.</p>
+    <p><strong>Weekly cost change = (new pack price − old pack price) × packs ordered per week.</strong></p>
     <div className="table-responsive" tabIndex={0} aria-label="Example weekly cost comparison">
       <table className="table">
         <thead><tr><th scope="col">Item</th><th scope="col">Old pack price</th><th scope="col">New pack price</th><th scope="col">Weekly packs</th><th scope="col">Weekly impact</th></tr></thead>
