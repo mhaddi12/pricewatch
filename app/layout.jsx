@@ -31,11 +31,15 @@ export default function RootLayout({ children }) {
           <a className="btn btn-primary" href={asset('/#compare')}>Open comparison</a>
         </div></header>
         {children}
-        <footer className="site-footer"><div className="shell footer-inner">
+        <footer className="site-footer"><div className="shell footer-inner flex-wrap py-3">
           <Brand />
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
             <a href={asset('/pricing/')}>Pricing</a>
             <a href={asset('/supplier-price-list-guide/')}>Supplier CSV guide</a>
+            <a href={asset('/terms/')}>Terms</a>
+            <a href={asset('/privacy/')}>Privacy</a>
+            <a href={asset('/refunds/')}>Refunds</a>
+            <a href="https://haddidev.xyz/#contact">Contact</a>
           </nav>
         </div></footer>
       </body>
