@@ -4,7 +4,7 @@ import { pageMetadata } from '../lib/metadata.mjs';
 import Comparison from './comparison.jsx';
 
 export const metadata = pageMetadata(
-  '/', { absolute: 'Compare Supplier Price Lists by CSV | PriceWatch' },
+  '/', { absolute: 'Free Supplier Price List Comparison Tool | PriceWatch' },
   'Compare two supplier price lists by SKU using CSV files. Find price increases, new and removed items, and the weekly cost impact for your café or restaurant.',
 );
 
@@ -27,8 +27,8 @@ export default function Home() {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <p className="audience">For cafés and restaurants</p>
-          <h1>See what changed on your supplier price list.</h1>
-          <p className="hero-description">Compare two CSVs and see which price moves will affect your weekly spend.</p>
+          <h1>Compare supplier price lists for free.</h1>
+          <p className="hero-description">Compare old and new CSV price lists by product code. See which prices changed and what those changes could cost your café or restaurant each week.</p>
           <a className="btn btn-light" href="#compare">Compare price lists for free</a>
           <p className="privacy"><Icon name="shield-check" prefix={prefix} /> <a href={asset('/privacy/')}>Your files stay in your browser.</a></p>
         </div>
@@ -50,7 +50,10 @@ export default function Home() {
     </section>
     <section className="sample-section">
       <div className="shell sample-inner">
-        <div><h2>Download the sample files</h2><p>See how price increases, decreases, and new or discontinued items appear in the report.</p><p><a href={asset('/cafe-supplier-price-tracking/')}>How to track café supplier price increases</a></p></div>
+        <div><h2>Download the sample files</h2><p>See how price increases, decreases, and new or discontinued items appear in the report.</p><ul className="list-disc space-y-2 pl-5">
+          <li><a href={asset('/cafe-supplier-price-tracking/')}>Track café supplier price increases</a></li>
+          <li><a href={asset('/compare-food-supplier-quotes/')}>Compare food supplier quotes</a></li>
+        </ul></div>
         <div className="button-row">
           <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-previous.csv')} download><Icon name="download" prefix={prefix} /> Previous CSV</a>
           <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-current.csv')} download><Icon name="download" prefix={prefix} /> Current CSV</a>
