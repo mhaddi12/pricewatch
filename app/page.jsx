@@ -29,7 +29,7 @@ export default function Home() {
           <p className="audience">For cafés and restaurants</p>
           <h1>See what changed on your supplier price list.</h1>
           <p className="hero-description">Compare two CSVs and see which price moves will affect your weekly spend.</p>
-          <a className="btn btn-light" href="#compare">Compare price lists</a>
+          <a className="btn btn-light" href="#compare">Compare price lists for free</a>
           <p className="privacy"><Icon name="shield-check" prefix={prefix} /> Your files stay in your browser.</p>
         </div>
         <figure className="hero-photo">

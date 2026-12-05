@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
         <header className="site-header"><div className="shell site-nav">
           <Brand />
           <nav aria-label="Main navigation" className="space-x-5">
-            <a href={asset('/pricing/')}>Pricing</a>
+            <a href={asset('/pricing/')}>Free access</a>
             <a href={asset('/supplier-price-list-guide/')}>CSV guide</a>
           </nav>
           <a className="btn btn-primary" href={asset('/#compare')}>Open comparison</a>
@@ -34,11 +34,11 @@ export default function RootLayout({ children }) {
         <footer className="site-footer"><div className="shell footer-inner flex-wrap py-3">
           <Brand />
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
-            <a href={asset('/pricing/')}>Pricing</a>
+            <a href={asset('/pricing/')}>Free access</a>
             <a href={asset('/supplier-price-list-guide/')}>Supplier CSV guide</a>
             <a href={asset('/terms/')}>Terms</a>
             <a href={asset('/privacy/')}>Privacy</a>
-            <a href={asset('/refunds/')}>Refunds</a>
+            <a href={asset('/sponsor/')}>Sponsor PriceWatch</a>
             <a href="https://haddidev.xyz/#contact">Contact</a>
           </nav>
         </div></footer>
