@@ -24,13 +24,19 @@ export default function RootLayout({ children }) {
       <body>
         <header className="site-header"><div className="shell site-nav">
           <Brand />
-          <nav aria-label="Main navigation"><a href={asset('/supplier-price-list-guide/')}>CSV guide</a></nav>
+          <nav aria-label="Main navigation" className="space-x-5">
+            <a href={asset('/pricing/')}>Pricing</a>
+            <a href={asset('/supplier-price-list-guide/')}>CSV guide</a>
+          </nav>
           <a className="btn btn-primary" href={asset('/#compare')}>Open comparison</a>
         </div></header>
         {children}
         <footer className="site-footer"><div className="shell footer-inner">
           <Brand />
-          <a href={asset('/supplier-price-list-guide/')}>Supplier CSV guide</a>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
+            <a href={asset('/pricing/')}>Pricing</a>
+            <a href={asset('/supplier-price-list-guide/')}>Supplier CSV guide</a>
+          </nav>
         </div></footer>
       </body>
     </html>
