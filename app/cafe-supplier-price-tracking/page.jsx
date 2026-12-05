@@ -35,6 +35,7 @@ export default function CafeGuide() {
 
     <h2>Review new and discontinued items</h2>
     <p>A product added to or removed from a price list has only one price. Review these separately and confirm the pack size and price of any replacement before treating it as a saving.</p>
+    <p>Choosing between wholesalers? <a href={asset('/compare-food-supplier-quotes/')}>Compare supplier quotes using pack sizes, delivery fees and minimum orders.</a></p>
     <div className="button-row mt-4">
       <a className="btn btn-primary" href={asset('/#compare')}>Compare supplier CSVs</a>
       <a className="btn btn-outline-primary" href={asset('/supplier-price-list-guide/')}>Get the CSV template</a>

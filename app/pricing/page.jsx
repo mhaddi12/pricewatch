@@ -22,5 +22,6 @@ export default function PricingPage() {
       <a className="btn btn-outline-primary" href={asset('/supplier-price-list-guide/')}>Read the CSV guide</a>
     </div>
     <p className="mt-5">The tool processes your files in your browser. See the <a href={asset('/privacy/')}>Privacy policy</a> for details.</p>
+    <p><a href={asset('/sponsor/')}>Explore sponsorship</a> if your business serves cafés and restaurants.</p>
   </main>;
 }
