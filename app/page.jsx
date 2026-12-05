@@ -30,7 +30,7 @@ export default function Home() {
           <h1>See what changed on your supplier price list.</h1>
           <p className="hero-description">Compare two CSVs and see which price moves will affect your weekly spend.</p>
           <a className="btn btn-light" href="#compare">Compare price lists for free</a>
-          <p className="privacy"><Icon name="shield-check" prefix={prefix} /> Your files stay in your browser.</p>
+          <p className="privacy"><Icon name="shield-check" prefix={prefix} /> <a href={asset('/privacy/')}>Your files stay in your browser.</a></p>
         </div>
         <figure className="hero-photo">
           <img src={asset('/assets/cafe.webp')} width="900" height="760" alt="A barista working behind a café counter" fetchPriority="high" />

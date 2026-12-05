@@ -24,7 +24,7 @@ export default function Guide() {
         </tbody>
       </table>
     </div>
-    <p>Use a decimal point and leave out currency symbols and thousands separators.</p>
+    <p>Use a decimal point and leave out currency symbols and thousands separators. Each file can contain up to 20,000 products and be up to 5 MB.</p>
     <h2>Estimate the weekly impact</h2>
     <p>Multiply the price change by the number of packs you buy each week. If oat milk goes from £2.10 to £2.35 and you buy 40 packs, that’s an extra £10 per week.</p>
     <p>PriceWatch uses the quantity from the newer list when available. Added and removed products appear separately.</p>
