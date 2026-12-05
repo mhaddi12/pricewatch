@@ -4,8 +4,8 @@ import { pageMetadata } from '../lib/metadata.mjs';
 import Comparison from './comparison.jsx';
 
 export const metadata = pageMetadata(
-  '/', { absolute: 'Free Supplier Price List Comparison Tool | PriceWatch' },
-  'Compare two supplier price lists by SKU using CSV files. Find price increases, new and removed items, and the weekly cost impact for your café or restaurant.',
+  '/', { absolute: 'Compare Two Supplier CSV Price Lists Free | PriceWatch' },
+  'Compare an old and a new supplier CSV by product code. Find price increases, new and removed items, and see the weekly cost impact for your café or restaurant.',
 );
 
 export default function Home() {
@@ -27,8 +27,8 @@ export default function Home() {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <p className="audience">For cafés and restaurants</p>
-          <h1>Compare supplier price lists for free.</h1>
-          <p className="hero-description">Compare old and new CSV price lists by product code. See which prices changed and what those changes could cost your café or restaurant each week.</p>
+          <h1>Compare two supplier price lists for free.</h1>
+          <p className="hero-description">Upload last month’s supplier CSV and the latest one. PriceWatch matches products by code, shows price increases and decreases, and estimates what changed in your weekly order cost.</p>
           <a className="btn btn-light" href="#compare">Compare price lists for free</a>
           <p className="privacy"><Icon name="shield-check" prefix={prefix} /> <a href={asset('/privacy/')}>Your files stay in your browser.</a></p>
         </div>
@@ -44,15 +44,15 @@ export default function Home() {
     <section className="shell workspace" id="compare" aria-labelledby="comparison-title">
       <div className="section-head">
         <div><h2 id="comparison-title">Compare supplier price lists by CSV</h2><p>Use the same supplier, currency, and pack sizes in both files.</p></div>
-        <a href={asset('/supplier-price-list-guide/')}>View CSV format</a>
+        <a href={asset('/supplier-price-list-guide/')}>Get the supplier price list CSV template</a>
       </div>
       <Comparison prefix={prefix} />
     </section>
     <section className="sample-section">
       <div className="shell sample-inner">
         <div><h2>Download the sample files</h2><p>See how price increases, decreases, and new or discontinued items appear in the report.</p><ul className="list-disc space-y-2 pl-5">
-          <li><a href={asset('/cafe-supplier-price-tracking/')}>Track café supplier price increases</a></li>
-          <li><a href={asset('/compare-food-supplier-quotes/')}>Compare food supplier quotes</a></li>
+          <li><a href={asset('/cafe-supplier-price-tracking/')}>Calculate the weekly cost of café supplier price increases</a></li>
+          <li><a href={asset('/compare-food-supplier-quotes/')}>Compare food supplier quotes with delivery costs</a></li>
         </ul></div>
         <div className="button-row">
           <a className="btn btn-outline-primary" href={asset('/samples/pricewatch-previous.csv')} download><Icon name="download" prefix={prefix} /> Previous CSV</a>

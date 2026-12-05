@@ -3,13 +3,13 @@ import { asset } from '../../lib/paths.mjs';
 
 export const metadata = pageMetadata(
   '/compare-food-supplier-quotes/',
-  'How to Compare Food Supplier Quotes for a Restaurant',
-  'Compare restaurant supplier quotes using unit prices, typical order quantities, delivery fees and minimum orders. Includes an example for café buyers.',
+  'Compare Food Supplier Quotes Including Delivery Costs',
+  'Compare two restaurant food supplier quotes by price per unit, case size, delivery cost and minimum order. See how to calculate the cheaper weekly order.',
 );
 
 export default function SupplierQuoteGuide() {
   return <main className="shell guide">
-    <h1>How to compare food supplier quotes for a restaurant</h1>
+    <h1>How to compare food supplier quotes with delivery costs</h1>
     <p className="guide-intro">Compare what you would pay for the same weekly order, including delivery. A cheaper case price can cost more once you account for case size and fees.</p>
 
     <h2>Build the same basket for both quotes</h2>
@@ -19,6 +19,7 @@ export default function SupplierQuoteGuide() {
       <li>Use the number of whole packs you would actually order. Add delivery charges and check whether the order meets each supplier’s minimum.</li>
       <li>Check how long the quote stays valid and whether discounts apply to every delivery or only your first order.</li>
     </ol>
+    <p><strong>Delivered order cost = total price of the cases you’ll buy + delivery.</strong> If a supplier has a minimum order, include any extra products you would have to buy to meet it.</p>
 
     <h2>Example with two oat milk quotes</h2>
     <p>A café needs 60 one-litre cartons each week. Supplier A quotes £18 for 12 cartons and charges £12 to deliver. Supplier B quotes £16 for 10 cartons and charges £4 to deliver.</p>
