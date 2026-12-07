@@ -36,6 +36,7 @@ export default function RootLayout({ children }) {
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
             <a href={asset('/pricing/')}>Free access</a>
             <a href={asset('/supplier-price-list-guide/')}>Supplier CSV guide</a>
+            <a href={asset('/about/')}>About PriceWatch</a>
             <a href={asset('/terms/')}>Terms</a>
             <a href={asset('/privacy/')}>Privacy</a>
             <a href={asset('/sponsor/')}>Sponsor PriceWatch</a>

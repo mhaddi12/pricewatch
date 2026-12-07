@@ -15,6 +15,11 @@ export default function Home() {
     '@type': 'WebApplication',
     name: 'PriceWatch',
     url: siteUrl('/'),
+    '@id': siteUrl('/#application'),
+    alternateName: 'PriceWatch by HaddiDev',
+    publisher: { '@type': 'Organization', name: 'HaddiDev', url: 'https://haddidev.xyz/' },
+    isAccessibleForFree: true,
+    featureList: ['Compare supplier CSV files by SKU', 'Identify price increases and decreases', 'Estimate weekly cost changes', 'Download a CSV comparison report'],
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
@@ -47,6 +52,20 @@ export default function Home() {
         <a href={asset('/supplier-price-list-guide/')}>Get the supplier price list CSV template</a>
       </div>
       <Comparison prefix={prefix} />
+    </section>
+    <section className="shell guide" aria-labelledby="about-pricewatch">
+      <h2 id="about-pricewatch">What is PriceWatch?</h2>
+      <p>PriceWatch by HaddiDev is a free supplier CSV price list comparison tool for cafés and restaurants. It compares an older and a newer list from the same supplier by product code (SKU), highlights price changes and added or removed items, and estimates weekly cost changes using your quantities. Files are processed in your browser without an account.</p>
+      <p><a href={asset('/about/')}>About PriceWatch and how comparisons work</a></p>
+      <h2>Questions about supplier price list comparisons</h2>
+      <h3>Can I compare Excel or PDF price lists?</h3>
+      <p>PriceWatch accepts UTF-8 CSV files. Export an Excel or Google Sheets price list as CSV first. PDF files and Excel workbooks cannot be compared directly.</p>
+      <h3>How do I calculate the weekly cost of a price increase?</h3>
+      <p>Multiply the new pack price minus the old pack price by the number of packs bought each week. For example, (£2.35 − £2.10) × 40 packs = £10 extra per week. Keep pack sizes, currency and tax treatment consistent.</p>
+      <h3>Does PriceWatch track online shop prices automatically?</h3>
+      <p>No. You provide two supplier CSV snapshots and run the comparison. PriceWatch does not scrape stores, monitor prices in the background or send price-drop alerts.</p>
+      <h3>Are my supplier files uploaded?</h3>
+      <p>The comparison and report are generated locally in your browser. See the <a href={asset('/privacy/')}>privacy policy</a> for website delivery and support information.</p>
     </section>
     <section className="sample-section">
       <div className="shell sample-inner">
