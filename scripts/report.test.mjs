@@ -24,3 +24,13 @@ test('combine status with case-insensitive SKU and product search', () => {
   assert.equal(reportRows(rows, 'Decreased', 'milk', 'impact').length, 0);
   assert.equal(reportRows(rows, '', '', 'name')[0].sku, 'CUP-12');
 });
+
+test('minimum percentage works with status, search and zero previous prices', () => {
+  const filtered = reportRows(rows, '', '', 'name', '5');
+  assert.deepEqual(filtered.map(r => r.sku), ['CUP-12', 'OAT-1L', 'ESP-1KG']);
+  assert.deepEqual(reportRows(rows, 'Increased', 'milk', 'impact', '10').map(r => r.sku), ['OAT-1L']);
+  assert.equal(reportRows(rows, '', '', 'impact', '100').length, 0);
+  assert.equal(reportRows(rows, '', '', 'impact', '0').length, rows.length);
+  const zeroPrice = [{ name: 'Free', sku: 'ZERO', percentage: null, status: 'Increased' }];
+  assert.equal(reportRows(zeroPrice, '', '', 'impact', '1').length, 0);
+});

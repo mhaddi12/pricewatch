@@ -48,6 +48,7 @@ function Report({ result, prefix }) {
   const { rows, currency, source } = result;
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
+  const [minimumPercent, setMinimumPercent] = useState('');
   const [order, setOrder] = useState('impact');
   const [page, setPage] = useState(1);
   const heading = useRef(null);
@@ -56,7 +57,7 @@ function Report({ result, prefix }) {
     heading.current.scrollIntoView({ block: 'start' });
   }, []);
   const summary = summarize(rows);
-  const matching = reportRows(rows, filter, query, order);
+  const matching = reportRows(rows, filter, query, order, minimumPercent);
   const offset = (page - 1) * PAGE_SIZE;
   const format = (value, signed) => formatMoney(value, currency, signed);
   const stats = [
@@ -89,9 +90,13 @@ function Report({ result, prefix }) {
         <option value="savings">Biggest weekly savings</option>
         <option value="name">Product name (A–Z)</option>
       </select></label>
-      <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query}
-        onClick={() => { setFilter(''); setQuery(''); setPage(1); }}>Clear filters</button>
+      <label>Minimum change (%)<input className="form-control" type="number" min="0" step="any" inputMode="decimal"
+        value={minimumPercent} placeholder="Any" aria-describedby="threshold-help"
+        onChange={event => { setMinimumPercent(event.target.value); setPage(1); }} /></label>
+      <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query && !minimumPercent}
+        onClick={() => { setFilter(''); setQuery(''); setMinimumPercent(''); setPage(1); }}>Clear filters</button>
     </div>
+    <p id="threshold-help" className="report-coverage">Minimum change includes both increases and decreases. When above zero, it excludes products without a previous nonzero price.</p>
     <div className="report-export">
       <p>Export all products matching your filters, in the selected sort order.</p>
       <button className="btn btn-sm btn-outline-primary" type="button" disabled={!matching.length}
