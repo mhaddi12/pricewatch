@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { buildReport, comparePriceLists, parsePriceList, summarize } from '../lib/compare.mjs';
+import { buildReport, comparePriceLists, parsePriceList, reportRows, summarize } from '../lib/compare.mjs';
 import { Icon } from './ui-icon.jsx';
 
 const PAGE_SIZE = 50;
@@ -48,6 +48,7 @@ function Report({ result, prefix }) {
   const { rows, currency, source } = result;
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
+  const [order, setOrder] = useState('impact');
   const [page, setPage] = useState(1);
   const heading = useRef(null);
   useEffect(() => {
@@ -55,9 +56,7 @@ function Report({ result, prefix }) {
     heading.current.scrollIntoView({ block: 'start' });
   }, []);
   const summary = summarize(rows);
-  const term = query.trim().toLowerCase();
-  const matching = rows.filter(row => (!filter || row.status === filter) &&
-    (row.name.toLowerCase().includes(term) || row.sku.toLowerCase().includes(term)));
+  const matching = reportRows(rows, filter, query, order);
   const offset = (page - 1) * PAGE_SIZE;
   const format = (value, signed) => formatMoney(value, currency, signed);
   const stats = [
@@ -70,7 +69,7 @@ function Report({ result, prefix }) {
     <div className="section-head report-head">
       <div><h2 id="report-title" ref={heading} tabIndex={-1}>Price change report</h2><p>{source}</p></div>
       <button className="btn btn-outline-primary" type="button" onClick={() => downloadReport(rows, currency)}>
-        <Icon name="download" prefix={prefix} /> Download report
+        <Icon name="download" prefix={prefix} /> Download full report
       </button>
     </div>
     <dl className="metrics">
@@ -84,6 +83,14 @@ function Report({ result, prefix }) {
         <option value="">All products</option>{FILTERS.map(value => <option key={value}>{value}</option>)}
       </select></label>
       <label>Search<input className="form-control" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} placeholder="Product or SKU" /></label>
+      <label>Sort by<select className="form-select" value={order} onChange={event => { setOrder(event.target.value); setPage(1); }}>
+        <option value="impact">Largest weekly changes</option>
+        <option value="increases">Biggest weekly increases</option>
+        <option value="savings">Biggest weekly savings</option>
+        <option value="name">Product name (A–Z)</option>
+      </select></label>
+      <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query}
+        onClick={() => { setFilter(''); setQuery(''); setPage(1); }}>Clear filters</button>
     </div>
     <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results">
       <table className="table align-middle">
