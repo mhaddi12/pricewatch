@@ -35,11 +35,11 @@ async function readList(file, label) {
   }
 }
 
-function downloadReport(rows, currency) {
+function downloadReport(rows, currency, filtered = false) {
   const url = URL.createObjectURL(new Blob([buildReport(rows, currency)], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'pricewatch-comparison.csv';
+  link.download = filtered ? 'pricewatch-filtered-comparison.csv' : 'pricewatch-comparison.csv';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -91,6 +91,13 @@ function Report({ result, prefix }) {
       </select></label>
       <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query}
         onClick={() => { setFilter(''); setQuery(''); setPage(1); }}>Clear filters</button>
+    </div>
+    <div className="report-export">
+      <p>Export all products matching your filters, in the selected sort order.</p>
+      <button className="btn btn-sm btn-outline-primary" type="button" disabled={!matching.length}
+        onClick={() => downloadReport(matching, currency, true)}>
+        <Icon name="download" prefix={prefix} /> Download filtered report ({matching.length})
+      </button>
     </div>
     <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results">
       <table className="table align-middle">

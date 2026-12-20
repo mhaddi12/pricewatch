@@ -159,3 +159,6 @@ a:hover { @apply underline; }
 @media (min-width: 1024px) {
   .home .hero-grid { gap: 5rem; padding-block: 4.5rem; }
 }
+
+.report-export { @apply mb-3 flex flex-wrap items-center justify-between gap-2; }
+.report-export p { @apply text-sm text-copy; }
