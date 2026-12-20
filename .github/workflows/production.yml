@@ -1,0 +1,51 @@
+name: Deploy PriceWatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pricewatch-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PRICEWATCH_PAGES_ORIGIN: https://pricewatch.haddidev.xyz
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.0.0'
+      - run: npm ci
+      - run: node --test
+      - run: npm run build:pages
+      - name: Publish to the existing Cloudflare Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare token}" "${CLOUDFLARE_ACCOUNT_ID:?Missing account ID}" "${PROJECT:?Missing Pages project name}"
+          [[ "$PROJECT" =~ ^[a-z0-9-]+$ && "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-f0-9]{32}$ ]]
+          branch=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" |
+            jq -er 'select(.success) | .result | select(.domains | index("pricewatch.haddidev.xyz")) | .production_branch | select(length > 0)')
+          echo "$GITHUB_SHA" > out/version.txt
+          npx --yes wrangler@4 pages deploy out --project-name="$PROJECT" --branch="$branch" --commit-hash="$GITHUB_SHA"
+      - name: Verify live version
+        run: |
+          for attempt in {1..30}; do
+            if [[ "$(curl -fsS --max-time 10 "$PRICEWATCH_PAGES_ORIGIN/version.txt?rev=$GITHUB_SHA-$attempt")" == "$GITHUB_SHA" ]] &&
+              curl -fsS --max-time 10 "$PRICEWATCH_PAGES_ORIGIN/" -o /dev/null; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
