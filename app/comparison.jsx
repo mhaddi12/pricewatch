@@ -52,6 +52,14 @@ function Report({ result, prefix }) {
   const [order, setOrder] = useState('impact');
   const [page, setPage] = useState(1);
   const heading = useRef(null);
+  const searchInput = useRef(null);
+  function clearFilters() {
+    setFilter('');
+    setQuery('');
+    setMinimumPercent('');
+    setPage(1);
+    searchInput.current?.focus();
+  }
   useEffect(() => {
     heading.current.focus({ preventScroll: true });
     heading.current.scrollIntoView({ block: 'start' });
@@ -83,7 +91,7 @@ function Report({ result, prefix }) {
       <label>Show<select className="form-select" value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>
         <option value="">All products</option>{FILTERS.map(value => <option key={value}>{value}</option>)}
       </select></label>
-      <label>Search<input className="form-control" type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} placeholder="Product or SKU" /></label>
+      <label>Search<input className="form-control" type="search" ref={searchInput} value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} placeholder="Product or SKU" /></label>
       <label>Sort by<select className="form-select" value={order} onChange={event => { setOrder(event.target.value); setPage(1); }}>
         <option value="impact">Largest weekly changes</option>
         <option value="increases">Biggest weekly increases</option>
@@ -94,7 +102,7 @@ function Report({ result, prefix }) {
         value={minimumPercent} placeholder="Any" aria-describedby="threshold-help"
         onChange={event => { setMinimumPercent(event.target.value); setPage(1); }} /></label>
       <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query && !minimumPercent}
-        onClick={() => { setFilter(''); setQuery(''); setMinimumPercent(''); setPage(1); }}>Clear filters</button>
+        onClick={clearFilters}>Clear filters</button>
     </div>
     <p id="threshold-help" className="report-coverage">Minimum change includes both increases and decreases. When above zero, it excludes products without a previous nonzero price.</p>
     <div className="report-export">
@@ -104,7 +112,7 @@ function Report({ result, prefix }) {
         <Icon name="download" prefix={prefix} /> Download filtered report ({matching.length})
       </button>
     </div>
-    <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results">
+    {matching.length ? <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results">
       <table className="table align-middle">
         <thead><tr>{['Product', 'Previous', 'Current', 'Change', 'Weekly impact', 'Status'].map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
         <tbody>{matching.slice(offset, offset + PAGE_SIZE).map(row => <tr key={row.sku}>
@@ -114,7 +122,12 @@ function Report({ result, prefix }) {
           <td data-direction={Math.sign(row.weeklyImpact ?? 0)}>{format(row.weeklyImpact, true)}</td><td>{row.status}</td>
         </tr>)}</tbody>
       </table>
-    </div>
+    </div> : <div className="report-empty">
+      <p className="report-empty-title">No products match your filters</p>
+      <p>Try another product name or SKU, choose a different status, or lower the minimum change.</p>
+      <button type="button" className="btn btn-outline-primary" onClick={clearFilters}>Show all products</button>
+      <p className="report-empty-note">Your full comparison is still available to download.</p>
+    </div>}
     <div className="pagination-controls">
       <span role="status">{matching.length ? (offset + 1) + '–' + Math.min(offset + PAGE_SIZE, matching.length) + ' of ' + matching.length + ' products' : 'No products match these filters.'}</span>
       <button className="btn btn-sm btn-outline-primary" type="button" onClick={() => setPage(page - 1)} disabled={page === 1}>Previous</button>
