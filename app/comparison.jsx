@@ -119,7 +119,7 @@ function Report({ result, prefix }) {
           <th scope="row">{row.name}<small>{row.sku}</small></th>
           <td>{format(row.old)}</td><td>{format(row.current)}</td>
           <td data-direction={Math.sign(row.change ?? 0)}>{format(row.change, true)}{row.percentage !== null && row.change !== 0 ? ' (' + row.percentage.toFixed(1) + '%)' : ''}</td>
-          <td data-direction={Math.sign(row.weeklyImpact ?? 0)}>{format(row.weeklyImpact, true)}</td><td>{row.status}</td>
+          <td data-direction={Math.sign(row.weeklyImpact ?? 0)}>{format(row.weeklyImpact, true)}</td><td><span className="status-badge" data-status={row.status}>{row.status}</span></td>
         </tr>)}</tbody>
       </table>
     </div> : <div className="report-empty">

@@ -168,3 +168,10 @@ a:hover { @apply underline; }
 .report-empty p:not(.report-empty-title) { @apply mx-auto max-w-lg text-sm leading-relaxed text-copy; }
 .report-empty .btn { @apply mt-4; }
 .report-empty .report-empty-note { @apply mt-3; }
+
+.status-badge { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs leading-4 font-semibold; }
+.status-badge[data-status="Increased"] { color: #9a312c; background: #fff1ed; border-color: #efc8bf; }
+.status-badge[data-status="Decreased"] { color: #21674a; background: #edf8f0; border-color: #bcdcc7; }
+.status-badge[data-status="Unchanged"] { color: #47566b; background: #f5f7fb; border-color: #d5dde8; }
+.status-badge[data-status="Added"] { color: #254fbb; background: #edf2ff; border-color: #c4d2f3; }
+.status-badge[data-status="Removed"] { color: #735020; background: #fff6e6; border-color: #e6d3ae; }
