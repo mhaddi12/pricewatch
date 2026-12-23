@@ -34,3 +34,15 @@ test('minimum percentage works with status, search and zero previous prices', ()
   const zeroPrice = [{ name: 'Free', sku: 'ZERO', percentage: null, status: 'Increased' }];
   assert.equal(reportRows(zeroPrice, '', '', 'impact', '1').length, 0);
 });
+
+test('weekly breakdown separates costs and savings and excludes missing quantities', () => {
+  const summary = summarize(rows);
+  assert.equal(summary.weeklyIncreases, 1780n);
+  assert.equal(summary.weeklySavings, 400n);
+  assert.equal(summary.weeklyIncreases - summary.weeklySavings, summary.net);
+  const unknown = summarize([{change: 100, weeklyImpact: null, status: 'Increased'}]);
+  assert.equal(unknown.covered, 0);
+  assert.equal(unknown.weeklyIncreases, 0n);
+  assert.equal(unknown.weeklySavings, 0n);
+  assert.equal(summarize([]).net, 0n);
+});

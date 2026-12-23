@@ -84,8 +84,12 @@ function Report({ result, prefix }) {
     <dl className="metrics">
       {stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
+    {summary.covered > 0 && <dl className="cost-breakdown" aria-label="Weekly cost breakdown">
+      <div><dt>Weekly increases</dt><dd className="cost-increase">{format(summary.weeklyIncreases, true)}</dd></div>
+      <div><dt>Weekly savings</dt><dd className="cost-saving">{format(summary.weeklySavings)}</dd></div>
+    </dl>}
     <p className="report-coverage">{summary.changed
-      ? 'Weekly estimates cover ' + summary.covered + ' of ' + summary.changed + ' products with price changes. Added and removed products are listed separately.'
+      ? 'Totals use the full comparison. Weekly estimates cover ' + summary.covered + ' of ' + summary.changed + ' products with price changes. Added and removed products are listed separately.'
       : 'There were no price changes for matching SKUs.'}</p>
     <div className="report-filters">
       <label>Show<select className="form-select" value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>

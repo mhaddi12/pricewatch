@@ -175,3 +175,10 @@ a:hover { @apply underline; }
 .status-badge[data-status="Unchanged"] { color: #47566b; background: #f5f7fb; border-color: #d5dde8; }
 .status-badge[data-status="Added"] { color: #254fbb; background: #edf2ff; border-color: #c4d2f3; }
 .status-badge[data-status="Removed"] { color: #735020; background: #fff6e6; border-color: #e6d3ae; }
+
+.cost-breakdown { @apply mt-3 flex flex-wrap gap-x-8 gap-y-3 rounded-md border border-line px-4 py-3; }
+.cost-breakdown > div { @apply flex flex-wrap items-baseline gap-x-3; }
+.cost-breakdown dt { @apply text-sm text-copy; }
+.cost-breakdown dd { @apply font-semibold tabular-nums; }
+.cost-increase { @apply text-rise; }
+.cost-saving { @apply text-fall; }
