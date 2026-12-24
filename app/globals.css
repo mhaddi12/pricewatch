@@ -182,3 +182,7 @@ a:hover { @apply underline; }
 .cost-breakdown dd { @apply font-semibold tabular-nums; }
 .cost-increase { @apply text-rise; }
 .cost-saving { @apply text-fall; }
+
+.skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(calc(-100% - 2rem)); border-radius: .5rem; padding: .75rem 1rem; background: #fff; color: #254fbb; box-shadow: 0 2px 12px #14244233; }
+.skip-link:focus { transform: translateY(0); }
+#main-content:focus { outline: none; }

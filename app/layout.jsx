@@ -31,6 +31,7 @@ export default function RootLayout({ children }) {
         ` }} />}
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <header className="site-header"><div className="shell site-nav">
           <Brand />
           <nav aria-label="Main navigation" className="space-x-5">
@@ -39,7 +40,7 @@ export default function RootLayout({ children }) {
           </nav>
           <a className="btn btn-primary" href={asset('/#compare')}>Open comparison</a>
         </div></header>
-        {children}
+        <div id="main-content" tabIndex={-1}>{children}</div>
         <footer className="site-footer"><div className="shell footer-inner flex-wrap py-3">
           <Brand />
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
