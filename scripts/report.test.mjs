@@ -46,3 +46,17 @@ test('weekly breakdown separates costs and savings and excludes missing quantiti
   assert.equal(unknown.weeklySavings, 0n);
   assert.equal(summarize([]).net, 0n);
 });
+
+test('sort percentage changes without quantities and place unknown percentages last', () => {
+  const input = [
+    {sku:'small',name:'Small',percentage:5,weeklyImpact:null,status:'Increased'},
+    {sku:'zero',name:'Zero previous price',percentage:null,weeklyImpact:400,status:'Increased'},
+    {sku:'big',name:'Big',percentage:50,weeklyImpact:null,status:'Increased'},
+    {sku:'saving',name:'Saving',percentage:-20,weeklyImpact:null,status:'Decreased'},
+  ];
+  const original = input.slice();
+  assert.deepEqual(reportRows(input, '', '', 'percent-increases').map(r => r.sku), ['big','small','saving','zero']);
+  assert.deepEqual(reportRows(input, '', '', 'percent-decreases').map(r => r.sku), ['saving','small','big','zero']);
+  assert.deepEqual(reportRows(input, 'Increased', '', 'percent-increases', '10').map(r => r.sku), ['big']);
+  assert.deepEqual(input, original);
+});

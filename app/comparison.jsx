@@ -100,6 +100,8 @@ function Report({ result, prefix }) {
         <option value="impact">Largest weekly changes</option>
         <option value="increases">Biggest weekly increases</option>
         <option value="savings">Biggest weekly savings</option>
+        <option value="percent-increases">Biggest percentage increases</option>
+        <option value="percent-decreases">Biggest percentage decreases</option>
         <option value="name">Product name (A–Z)</option>
       </select></label>
       <label>Minimum change (%)<input className="form-control" type="number" min="0" step="any" inputMode="decimal"
