@@ -186,3 +186,11 @@ a:hover { @apply underline; }
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 100; transform: translateY(calc(-100% - 2rem)); border-radius: .5rem; padding: .75rem 1rem; background: #fff; color: #254fbb; box-shadow: 0 2px 12px #14244233; }
 .skip-link:focus { transform: translateY(0); }
 #main-content:focus { outline: none; }
+
+.table-scroll-help { display: none; }
+@media (max-width: 767px) {
+  .table-scroll-help { @apply mb-2 text-xs text-copy; display: block; }
+  .report-panel .table thead th:first-child { position: sticky; left: 0; z-index: 2; background: #f5f7fb; }
+  .report-panel .table tbody th { position: sticky; left: 0; z-index: 1; min-width: 9rem; max-width: 9rem; background: #fff; }
+  .report-panel .table tr > :first-child { border-right: 1px solid #d5dde8; }
+}

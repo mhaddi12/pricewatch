@@ -118,7 +118,8 @@ function Report({ result, prefix }) {
         <Icon name="download" prefix={prefix} /> Download filtered report ({matching.length})
       </button>
     </div>
-    {matching.length ? <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results">
+    {matching.length > 0 && <p id="table-scroll-help" className="table-scroll-help">Scroll sideways to see all prices. Product names stay visible.</p>}
+    {matching.length ? <div className="table-responsive" tabIndex={0} aria-label="Supplier price comparison results" aria-describedby="table-scroll-help">
       <table className="table align-middle">
         <thead><tr>{['Product', 'Previous', 'Current', 'Change', 'Weekly impact', 'Status'].map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
         <tbody>{matching.slice(offset, offset + PAGE_SIZE).map(row => <tr key={row.sku}>
