@@ -147,6 +147,13 @@ export default function Comparison({ prefix }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const errorMessage = useRef(null);
+  useEffect(() => {
+    if (error) {
+      errorMessage.current?.focus({ preventScroll: true });
+      errorMessage.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [error]);
 
   async function run(load, currency, source) {
     setBusy(true);
@@ -200,7 +207,7 @@ export default function Comparison({ prefix }) {
           <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? 'Comparing…' : 'Compare files'}</button>
         </div>
       </div>
-      {error && <p className="alert alert-danger mt-3 mb-0" role="alert">{error}</p>}
+      {error && <p className="alert alert-danger mt-3 mb-0" role="alert" ref={errorMessage} tabIndex={-1}>{error}</p>}
     </form>
     {result && <Report result={result} prefix={prefix} />}
   </>;
