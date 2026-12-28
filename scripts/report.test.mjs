@@ -60,3 +60,12 @@ test('sort percentage changes without quantities and place unknown percentages l
   assert.deepEqual(reportRows(input, 'Increased', '', 'percent-increases', '10').map(r => r.sku), ['big']);
   assert.deepEqual(input, original);
 });
+
+test('price changes filter combines increases and decreases with search and thresholds', () => {
+  const changes = reportRows(rows, 'Changed', '', 'impact');
+  assert.equal(changes.length, 4);
+  assert(changes.every(row => ['Increased', 'Decreased'].includes(row.status)));
+  assert.equal(reportRows(rows, 'Changed', 'cup', 'name')[0].sku, 'CUP-12');
+  assert.equal(reportRows(rows, 'Changed', '', 'percent-increases', '5').length, 3);
+  assert.equal(reportRows(rows, 'Changed', 'napkins', 'impact').length, 0);
+});
