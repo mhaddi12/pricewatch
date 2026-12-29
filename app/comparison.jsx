@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { buildReport, comparePriceLists, parsePriceList, reportRows, summarize } from '../lib/compare.mjs';
 import { Icon } from './ui-icon.jsx';
 
@@ -8,11 +8,10 @@ const PAGE_SIZE = 50;
 const MAX_BYTES = 5 * 1024 * 1024;
 const FILTERS = ['Increased', 'Decreased', 'Unchanged', 'Added', 'Removed'];
 
-function formatMoney(cents, currency, signed = false) {
+function formatMoney(cents, formatter, signed = false) {
   if (cents === null) return '—';
   const amount = BigInt(cents);
   const magnitude = amount < 0n ? -amount : amount;
-  const formatter = new Intl.NumberFormat('en-GB', { style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fraction = (magnitude % 100n).toString().padStart(2, '0');
   const sign = amount < 0n ? '−' : signed && amount > 0n ? '+' : '';
   return sign + formatter.formatToParts(magnitude / 100n)
@@ -64,10 +63,13 @@ function Report({ result, prefix }) {
     heading.current.focus({ preventScroll: true });
     heading.current.scrollIntoView({ block: 'start' });
   }, []);
-  const summary = summarize(rows);
+  const summary = useMemo(() => summarize(rows), [rows]);
+  const formatter = useMemo(() => new Intl.NumberFormat('en-GB', {
+    style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2,
+  }), [currency]);
   const matching = reportRows(rows, filter, query, order, minimumPercent);
   const offset = (page - 1) * PAGE_SIZE;
-  const format = (value, signed) => formatMoney(value, currency, signed);
+  const format = (value, signed) => formatMoney(value, formatter, signed);
   const stats = [
     ['Price increases', summary.increases],
     ['Price decreases', summary.decreases],
