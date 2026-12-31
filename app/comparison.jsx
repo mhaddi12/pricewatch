@@ -91,6 +91,17 @@ function Report({ result, prefix }) {
       <div><dt>Weekly increases</dt><dd className="cost-increase">{format(summary.weeklyIncreases, true)}</dd></div>
       <div><dt>Weekly savings</dt><dd className="cost-saving">{format(summary.weeklySavings)}</dd></div>
     </dl>}
+    {summary.changed > 0 && <div className="estimate-coverage">
+      <div className="coverage-heading">
+        <label htmlFor="estimate-coverage">Weekly estimate coverage</label>
+        <span>{summary.covered} of {summary.changed} price changes</span>
+      </div>
+      <progress id="estimate-coverage" max={summary.changed} value={summary.covered} />
+      {summary.covered < summary.changed && <button className="btn btn-sm btn-outline-primary" type="button"
+        onClick={() => { setFilter('NeedsQuantity'); setQuery(''); setMinimumPercent(''); setPage(1); searchInput.current?.focus(); }}>
+        Review missing quantities ({summary.changed - summary.covered})
+      </button>}
+    </div>}
     <p className="report-coverage">{summary.changed
       ? 'Totals use the full comparison. Weekly estimates cover ' + summary.covered + ' of ' + summary.changed + ' products with price changes. Added and removed products are listed separately.'
       : 'There were no price changes for matching SKUs.'}</p>
