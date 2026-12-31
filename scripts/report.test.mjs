@@ -69,3 +69,12 @@ test('price changes filter combines increases and decreases with search and thre
   assert.equal(reportRows(rows, 'Changed', '', 'percent-increases', '5').length, 3);
   assert.equal(reportRows(rows, 'Changed', 'napkins', 'impact').length, 0);
 });
+
+test('missing quantity filter excludes zero quantities, unchanged and unmatched products', () => {
+  const previous = parsePriceList('sku,name,price,weekly_quantity\nA,Milk,2,\nB,Cups,2,0\nC,Tea,2,\nD,Removed,2,\nF,Coffee,2,');
+  const current = parsePriceList('sku,name,price,weekly_quantity\nA,Milk,3,\nB,Cups,3,\nC,Tea,2,\nE,Added,2,\nF,Coffee,1,');
+  const compared = comparePriceLists(previous, current);
+  assert.deepEqual(reportRows(compared, 'NeedsQuantity', '', 'name').map(r => r.sku), ['F','A']);
+  assert.equal(reportRows(compared, 'NeedsQuantity', 'milk', 'impact').length, 1);
+  assert.equal(reportRows(compared, 'NeedsQuantity', '', 'impact', '60').length, 0);
+});

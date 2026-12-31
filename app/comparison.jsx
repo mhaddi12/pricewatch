@@ -107,7 +107,7 @@ function Report({ result, prefix }) {
     </section>}
     <div className="report-filters">
       <label>Show<select className="form-select" value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>
-        <option value="">All products</option><option value="Changed">Price changes only</option>{FILTERS.map(value => <option key={value}>{value}</option>)}
+        <option value="">All products</option><option value="Changed">Price changes only</option><option value="NeedsQuantity">Price changes missing quantities</option>{FILTERS.map(value => <option key={value}>{value}</option>)}
       </select></label>
       <label>Search<input className="form-control" type="search" ref={searchInput} value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} placeholder="Product or SKU" /></label>
       <label>Sort by<select className="form-select" value={order} onChange={event => { setOrder(event.target.value); setPage(1); }}>
@@ -124,6 +124,7 @@ function Report({ result, prefix }) {
       <button type="button" className="btn btn-sm btn-outline-primary" disabled={!filter && !query && !minimumPercent}
         onClick={clearFilters}>Clear filters</button>
     </div>
+    {filter === 'NeedsQuantity' && <p className="report-coverage">These price changes are excluded from weekly estimates. Add a weekly_quantity to either supplier CSV and compare again to include them. A quantity of zero is valid.</p>}
     <p id="threshold-help" className="report-coverage">Minimum change includes both increases and decreases. When above zero, it excludes products without a previous nonzero price.</p>
     <div className="report-export">
       <p>Export all products matching your filters, in the selected sort order.</p>
