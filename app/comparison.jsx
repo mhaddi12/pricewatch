@@ -50,6 +50,7 @@ function Report({ result, prefix }) {
   const [minimumPercent, setMinimumPercent] = useState('');
   const [order, setOrder] = useState('impact');
   const [page, setPage] = useState(1);
+  const [projectionWeeks, setProjectionWeeks] = useState('4');
   const heading = useRef(null);
   const searchInput = useRef(null);
   function clearFilters() {
@@ -93,6 +94,17 @@ function Report({ result, prefix }) {
     <p className="report-coverage">{summary.changed
       ? 'Totals use the full comparison. Weekly estimates cover ' + summary.covered + ' of ' + summary.changed + ' products with price changes. Added and removed products are listed separately.'
       : 'There were no price changes for matching SKUs.'}</p>
+    {summary.covered > 0 && <section className="cost-projection" aria-label="Cost projection">
+      <div className="projection-controls">
+        <label htmlFor="projection-weeks">Estimate over</label>
+        <select id="projection-weeks" className="form-select" value={projectionWeeks}
+          onChange={event => setProjectionWeeks(event.target.value)}>
+          <option value="4">4 weeks</option><option value="13">13 weeks</option><option value="52">52 weeks</option>
+        </select>
+      </div>
+      <p className="projection-result" role="status">Estimated net change <strong>{format(summary.net * BigInt(projectionWeeks), true)}</strong></p>
+      <p className="projection-note">Assumes the same prices and weekly quantities throughout. Uses the full comparison and the products covered by the weekly estimate. Added and removed products are excluded.</p>
+    </section>}
     <div className="report-filters">
       <label>Show<select className="form-select" value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>
         <option value="">All products</option><option value="Changed">Price changes only</option>{FILTERS.map(value => <option key={value}>{value}</option>)}
