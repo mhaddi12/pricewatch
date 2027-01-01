@@ -73,6 +73,8 @@ a:hover { @apply underline; }
 .alert-danger { @apply border-rose-200 bg-rose-50 text-rise; }
 
 .report-panel { @apply mt-5; }
+.report-head > div { min-width: 0; max-width: 100%; }
+.report-head p { overflow-wrap: anywhere; }
 .report-head h2 { @apply text-3xl; }
 .metrics { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3; }
 .metrics > div { @apply min-w-0 rounded-md border border-line bg-paper px-3 py-2.5; }
